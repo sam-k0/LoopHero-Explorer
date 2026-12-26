@@ -203,7 +203,6 @@ YYTKStatus FrameCallback(YYTKEventBase* pEvent, void* optArgument)
             ImGui_ImplDX11_Init(g_Device, g_Context);
 
             g_ImGuiInitialized = true;
-            Misc::Print("Initialized imgui!");
                 
         }
         // fps profiler init
@@ -930,7 +929,6 @@ void InstallPatches()
     {
         LHCore::pInstallPrePatch(ExecuteCodeCallback);
         LHCore::pInstallPostPatch(PostExecuteCodeCallback);
-        Misc::Print("Installed patch method(s)", CLR_GREEN);
     }
 
 
@@ -938,7 +936,10 @@ void InstallPatches()
     if (PmGetExported("API_HttpGetRequest", pFunc) == YYTK_OK)
     {
 		API_HttpGetRequest = reinterpret_cast<API_HttpGetRequestProto>(pFunc);
-        Misc::Print("API_HttpGetRequest imported successfully", CLR_GREEN);
+    }
+    else
+    {
+        Misc::Print("Failed to import API_HttpGetRequest", CLR_RED);
     }
 }
 
